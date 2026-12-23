@@ -1,0 +1,50 @@
+/* Full-screen animated gradient background */
+.app-container {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(-45deg, #99f2c8, #1f4037, #86a8e7, #91eae4);
+  background-size: 400% 400%;
+  animation: gradientMove 15s ease infinite;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Smooth moving background animation */
+@keyframes gradientMove {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Glass effect container */
+.glass-overlay {
+  width: 95%;
+  max-width: 1200px;
+  min-height: 90vh;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 24px;
+  box-shadow: 0 8px 32px rgba(31, 38, 135, 0.2);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 2rem;
+  color: #fff;
+  overflow: auto;
+  transition: all 0.3s ease-in-out;
+}
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+  .glass-overlay {
+    padding: 1rem;
+    border-radius: 16px;
+  }
+}
